@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for network-awai/app-sbom
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology network.awai.appsbom.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "network-awai/app-sbom")
+  (:iri-base "https://itonami.cloud/ns/app-sbom#")
+
+  (class :app-sbom/SbomDocument
+    (:extends [:kotoba/Resource])
+    (:implements [:app-sbom/DomainGovernedArtifact])
+    (:primary-key :app-sbom/entityId)
+    (:required [:app-sbom/entityId :app-sbom/documentFormat :app-sbom/generatedAt :app-sbom/totalComponents :app-sbom/isVerified])
+    (:invariant "An SbomDocument must have at least one DependencyComponent linked via containsComponent before it can be marked verified.")
+    (:meaning "governing-artifact"))
+
+  (class :app-sbom/DependencyComponent
+    (:extends [:kotoba/Resource])
+    (:implements [:app-sbom/DomainGovernedArtifact])
+    (:primary-key :app-sbom/entityId)
+    (:required [:app-sbom/entityId :app-sbom/packageName :app-sbom/packageVersion :app-sbom/licenseIdentifier :app-sbom/vulnerabilityScore :app-sbom/hasKnownVulnerability])
+    (:invariant "A DependencyComponent must have a non-empty packageVersion and must be linked to at least one MatchResult before SLA evaluation.")
+    (:meaning "catalogued-entity"))
+
+  (class :app-sbom/MatchResult
+    (:extends [:kotoba/Resource])
+    (:implements [:app-sbom/DomainGovernedArtifact])
+    (:primary-key :app-sbom/entityId)
+    (:required [:app-sbom/entityId :app-sbom/matchConfidence :app-sbom/matchSource :app-sbom/matchedAt :app-sbom/isExactMatch])
+    (:invariant "An SlaPolicy with enforcementEnabled=true must have been evaluated within the last 24 hours (lastEvaluatedAt within 24h of current time).")
+    (:meaning "compliance-gate"))
+
+  (class :app-sbom/SlaPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:app-sbom/DomainGovernedArtifact])
+    (:primary-key :app-sbom/entityId)
+    (:required [:app-sbom/entityId :app-sbom/policyName :app-sbom/maxVulnerabilityScore :app-sbom/allowedLicenses :app-sbom/enforcementEnabled :app-sbom/lastEvaluatedAt])
+    (:invariant "A WasmBuildArtifact marked isPublished=true must have a corresponding ProvenanceRecord linked via hasProvenance.")
+    (:meaning "build-output"))
+
+  (class :app-sbom/WasmBuildArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:app-sbom/DomainGovernedArtifact])
+    (:primary-key :app-sbom/entityId)
+    (:required [:app-sbom/entityId :app-sbom/artifactName :app-sbom/buildTimestamp :app-sbom/binarySizeBytes :app-sbom/isPublished :app-sbom/sourceCommitHash])
+    (:invariant "A ProvenanceRecord must have a non-empty builderIdentity and buildEnvironmentHash to support reproducibility verification.")
+    (:meaning "audit-trail"))
+
+  (class :app-sbom/ProvenanceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:app-sbom/DomainGovernedArtifact])
+    (:primary-key :app-sbom/entityId)
+    (:required [:app-sbom/entityId :app-sbom/builderIdentity :app-sbom/buildEnvironmentHash :app-sbom/provenanceTimestamp :app-sbom/isReproducible])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Provenance metadata tracking the origin, build environment, and reproducibility of a WASM artifact."))
+
+  (relation :app-sbom/containsComponent
+    (:from :app-sbom/SbomDocument)
+    (:to :app-sbom/DependencyComponent)
+    (:foreign-key :app-sbom/entityId))
+
+  (relation :app-sbom/matchedAgainst
+    (:from :app-sbom/DependencyComponent)
+    (:to :app-sbom/MatchResult)
+    (:foreign-key :app-sbom/entityId))
+
+  (relation :app-sbom/governedByPolicy
+    (:from :app-sbom/DependencyComponent)
+    (:to :app-sbom/SlaPolicy)
+    (:foreign-key :app-sbom/entityId))
+
+  (relation :app-sbom/producedArtifact
+    (:from :app-sbom/SbomDocument)
+    (:to :app-sbom/WasmBuildArtifact)
+    (:foreign-key :app-sbom/entityId))
+
+  (relation :app-sbom/hasProvenance
+    (:from :app-sbom/WasmBuildArtifact)
+    (:to :app-sbom/ProvenanceRecord)
+    (:foreign-key :app-sbom/entityId))
+
+  (action :app-sbom/generate-sbom
+    (:target :app-sbom/SbomDocument)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger generation of a new SBOM document by analyzing the dependency tree of a WASM build."))
+
+  (action :app-sbom/run-dependency-match
+    (:target :app-sbom/MatchResult)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute the sbom_match WASM module to match a dependency component against vulnerability and license databases."))
+
+  (action :app-sbom/evaluate-sla-compliance
+    (:target :app-sbom/SlaPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run the sbom_sla WASM module to evaluate whether current dependencies meet the SLA policy thresholds."))
+
+  (action :app-sbom/publish-wasm-artifact
+    (:target :app-sbom/WasmBuildArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a compiled WASM artifact as published and record its publication metadata."))
+
+  (action :app-sbom/record-provenance
+    (:target :app-sbom/ProvenanceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Capture and store provenance metadata for a WASM build artifact including builder identity and environment hash."))
+
+)
