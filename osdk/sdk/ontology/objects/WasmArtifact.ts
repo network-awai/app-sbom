@@ -1,9 +1,13 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SbomDocument } from './SbomDocument.js';
-import type { MatchResult } from './MatchResult.js';
+import type { ProvenanceRecord } from './ProvenanceRecord.js';
+import type { PublicationRecord } from './PublicationRecord.js';
+import type { SbomMatchRule } from './SbomMatchRule.js';
 import type { SlaPolicy } from './SlaPolicy.js';
+import type { AppViewBundle } from './AppViewBundle.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,28 +21,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DependencyComponent {
+export namespace WasmArtifact {
   export type PropertyKeys =
+    | 'artifactName'
+    | 'buildTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasKnownVulnerability'
-    | 'licenseIdentifier'
-    | 'packageName'
-    | 'packageVersion'
+    | 'isPublicationReady'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceLanguage'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'vulnerabilityScore';
+    | 'validationDigest';
 
   export interface Links {
-    readonly componentEntries: $SingleLinkAccessor<SbomDocument>;
-    readonly parentComponent: MatchResult.ObjectSet;
-    readonly parentComponentViaGovernedByPolicy: SlaPolicy.ObjectSet;
+    readonly bundles: AppViewBundle.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly governingPolicy: $SingleLinkAccessor<SlaPolicy>;
+    readonly governingRule: $SingleLinkAccessor<SbomMatchRule>;
+    readonly provenanceRecord: $SingleLinkAccessor<ProvenanceRecord>;
+    readonly publicationRecord: $SingleLinkAccessor<PublicationRecord>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ArtifactName'
+     */
+    readonly artifactName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BuildTimestamp'
+     */
+    readonly buildTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,27 +100,27 @@ export namespace DependencyComponent {
     /**
      *   property status: active
      *
-     *   display name: 'HasKnownVulnerability'
+     *   display name: 'IsPublicationReady'
      */
-    readonly hasKnownVulnerability: $PropType['boolean'] | undefined;
+    readonly isPublicationReady: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenseIdentifier'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly licenseIdentifier: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PackageName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly packageName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PackageVersion'
+     *   display name: 'SourceLanguage'
      */
-    readonly packageVersion: $PropType['string'] | undefined;
+    readonly sourceLanguage: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -105,44 +133,38 @@ export namespace DependencyComponent {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VulnerabilityScore'
-     */
-    readonly vulnerabilityScore: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DependencyComponent, DependencyComponent.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<WasmArtifact, WasmArtifact.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DependencyComponent.Props = keyof DependencyComponent.Props,
-  > = $Osdk.Instance<DependencyComponent, OPTIONS, K>;
+    K extends keyof WasmArtifact.Props = keyof WasmArtifact.Props,
+  > = $Osdk.Instance<WasmArtifact, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DependencyComponent.Props = keyof DependencyComponent.Props,
+    K extends keyof WasmArtifact.Props = keyof WasmArtifact.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DependencyComponent extends $ObjectTypeDefinition {
+export interface WasmArtifact extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DependencyComponent';
+  apiName: 'WasmArtifact';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DependencyComponent.ObjectSet;
-    props: DependencyComponent.Props;
-    linksType: DependencyComponent.Links;
-    strictProps: DependencyComponent.StrictProps;
+    objectSet: WasmArtifact.ObjectSet;
+    props: WasmArtifact.Props;
+    linksType: WasmArtifact.Links;
+    strictProps: WasmArtifact.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'DependencyComponent';
-    description: 'An individual library or package dependency tracked within an SBOM.';
-    displayName: 'Dependency Component';
+    apiName: 'WasmArtifact';
+    description: 'A compiled WebAssembly binary produced from ClojureScript source, representing either the SBOM matcher or SLA evaluator.';
+    displayName: 'WASM Artifact';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,20 +172,42 @@ export interface DependencyComponent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      componentEntries: $ObjectMetadata.Link<SbomDocument, false>;
-      parentComponent: $ObjectMetadata.Link<MatchResult, true>;
-      parentComponentViaGovernedByPolicy: $ObjectMetadata.Link<SlaPolicy, true>;
+      bundles: $ObjectMetadata.Link<AppViewBundle, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      governingPolicy: $ObjectMetadata.Link<SlaPolicy, false>;
+      governingRule: $ObjectMetadata.Link<SbomMatchRule, false>;
+      provenanceRecord: $ObjectMetadata.Link<ProvenanceRecord, false>;
+      publicationRecord: $ObjectMetadata.Link<PublicationRecord, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ArtifactName'
+       */
+      artifactName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BuildTimestamp'
+       */
+      buildTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +241,27 @@ export interface DependencyComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasKnownVulnerability'
+       *   display name: 'IsPublicationReady'
        */
-      hasKnownVulnerability: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isPublicationReady: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseIdentifier'
+       *   display name: 'OntologyVerificationState'
        */
-      licenseIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PackageName'
+       *   display name: 'RepositoryAnchorId'
        */
-      packageName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PackageVersion'
+       *   display name: 'SourceLanguage'
        */
-      packageVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      sourceLanguage: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,14 +274,8 @@ export interface DependencyComponent extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VulnerabilityScore'
-       */
-      vulnerabilityScore: $PropertyDef<'double', 'nullable', 'single'>;
     };
-    rid: 'ri.DependencyComponent';
+    rid: 'ri.WasmArtifact';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -245,13 +283,13 @@ export interface DependencyComponent extends $ObjectTypeDefinition {
   };
 }
 
-export const DependencyComponent = {
+export const WasmArtifact = {
   type: 'object',
-  apiName: 'DependencyComponent',
+  apiName: 'WasmArtifact',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DependencyComponent',
+    rid: 'ri.WasmArtifact',
   },
-} satisfies DependencyComponent & { internalDoNotUseMetadata: { rid: string } } as DependencyComponent;
+} satisfies WasmArtifact & { internalDoNotUseMetadata: { rid: string } } as WasmArtifact;

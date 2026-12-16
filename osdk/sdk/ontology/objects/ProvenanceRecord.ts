@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WasmBuildArtifact } from './WasmBuildArtifact.js';
+import type { WasmArtifact } from './WasmArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +17,38 @@ import type {
 
 export namespace ProvenanceRecord {
   export type PropertyKeys =
-    | 'buildEnvironmentHash'
-    | 'builderIdentity'
+    | 'buildTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isReproducible'
-    | 'provenanceTimestamp'
+    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceCommitSha'
+    | 'toolchainVersion'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly provenanceRecords: $SingleLinkAccessor<WasmBuildArtifact>;
+    readonly artifacts: WasmArtifact.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BuildEnvironmentHash'
+     *   display name: 'BuildTimestamp'
      */
-    readonly buildEnvironmentHash: $PropType['string'] | undefined;
+    readonly buildTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BuilderIdentity'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly builderIdentity: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +82,33 @@ export namespace ProvenanceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsReproducible'
+     *   display name: 'IsVerified'
      */
-    readonly isReproducible: $PropType['boolean'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProvenanceTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly provenanceTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceCommitSha'
+     */
+    readonly sourceCommitSha: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ToolchainVersion'
+     */
+    readonly toolchainVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface ProvenanceRecord extends $ObjectTypeDefinition {
     strictProps: ProvenanceRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ProvenanceRecord';
-    description: 'Provenance metadata tracking the origin, build environment, and reproducibility of a WASM artifact.';
+    description: 'EDN-encoded provenance metadata binding a WASM artifact to its source commit, build environment, and toolchain version.';
     displayName: 'Provenance Record';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface ProvenanceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      provenanceRecords: $ObjectMetadata.Link<WasmBuildArtifact, false>;
+      artifacts: $ObjectMetadata.Link<WasmArtifact, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,15 +175,15 @@ export interface ProvenanceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BuildEnvironmentHash'
+       *   display name: 'BuildTimestamp'
        */
-      buildEnvironmentHash: $PropertyDef<'string', 'nullable', 'single'>;
+      buildTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BuilderIdentity'
+       *   display name: 'CanonicalTargetId'
        */
-      builderIdentity: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +217,33 @@ export interface ProvenanceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsReproducible'
+       *   display name: 'IsVerified'
        */
-      isReproducible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProvenanceTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      provenanceTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceCommitSha'
+       */
+      sourceCommitSha: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ToolchainVersion'
+       */
+      toolchainVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

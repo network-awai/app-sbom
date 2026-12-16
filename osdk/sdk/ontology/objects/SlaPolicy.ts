@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DependencyComponent } from './DependencyComponent.js';
+import type { WasmArtifact } from './WasmArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,37 @@ import type {
 
 export namespace SlaPolicy {
   export type PropertyKeys =
-    | 'allowedLicenses'
+    | 'canonicalTargetId'
+    | 'complianceRate'
     | 'createdAt'
     | 'egressPermitted'
-    | 'enforcementEnabled'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastEvaluatedAt'
-    | 'maxVulnerabilityScore'
+    | 'maxLatencyMs'
+    | 'ontologyVerificationState'
     | 'policyName'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly applicablePolicies: $SingleLinkAccessor<DependencyComponent>;
+    readonly artifacts: WasmArtifact.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AllowedLicenses'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly allowedLicenses: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComplianceRate'
+     */
+    readonly complianceRate: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -53,12 +60,6 @@ export namespace SlaPolicy {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EnforcementEnabled'
-     */
-    readonly enforcementEnabled: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +81,27 @@ export namespace SlaPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'LastEvaluatedAt'
+     *   display name: 'MaxLatencyMs'
      */
-    readonly lastEvaluatedAt: $PropType['timestamp'] | undefined;
+    readonly maxLatencyMs: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaxVulnerabilityScore'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly maxVulnerabilityScore: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PolicyName'
      */
     readonly policyName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +144,7 @@ export interface SlaPolicy extends $ObjectTypeDefinition {
     strictProps: SlaPolicy.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SlaPolicy';
-    description: 'A service-level agreement policy governing dependency quality, vulnerability thresholds, and compliance requirements.';
+    description: 'A service-level agreement policy (aiueos/sbom-sla.edn) defining compliance thresholds and escalation criteria for SBOM verification pipelines.';
     displayName: 'SLA Policy';
     icon: {
       type: 'blueprint';
@@ -146,13 +153,13 @@ export interface SlaPolicy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicablePolicies: $ObjectMetadata.Link<DependencyComponent, false>;
+      artifacts: $ObjectMetadata.Link<WasmArtifact, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +168,15 @@ export interface SlaPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AllowedLicenses'
+       *   display name: 'CanonicalTargetId'
        */
-      allowedLicenses: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComplianceRate'
+       */
+      complianceRate: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,12 +189,6 @@ export interface SlaPolicy extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EnforcementEnabled'
-       */
-      enforcementEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +210,27 @@ export interface SlaPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastEvaluatedAt'
+       *   display name: 'MaxLatencyMs'
        */
-      lastEvaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      maxLatencyMs: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxVulnerabilityScore'
+       *   display name: 'OntologyVerificationState'
        */
-      maxVulnerabilityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PolicyName'
        */
       policyName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

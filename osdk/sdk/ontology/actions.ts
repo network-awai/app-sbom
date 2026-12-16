@@ -1,5 +1,5 @@
-export { evaluateSlaCompliance } from './actions/evaluateSlaCompliance.js';
-export { generateSbom } from './actions/generateSbom.js';
-export { publishWasmArtifact } from './actions/publishWasmArtifact.js';
-export { recordProvenance } from './actions/recordProvenance.js';
-export { runDependencyMatch } from './actions/runDependencyMatch.js';
+export { deployAppView } from './actions/deployAppView.js';
+export { enforceSlaPolicy } from './actions/enforceSlaPolicy.js';
+export { publishArtifact } from './actions/publishArtifact.js';
+export { registerWasmArtifact } from './actions/registerWasmArtifact.js';
+export { verifyProvenance } from './actions/verifyProvenance.js';

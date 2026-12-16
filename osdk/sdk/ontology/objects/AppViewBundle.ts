@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SbomDocument } from './SbomDocument.js';
-import type { ProvenanceRecord } from './ProvenanceRecord.js';
+import type { WasmArtifact } from './WasmArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,45 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace WasmBuildArtifact {
+export namespace AppViewBundle {
   export type PropertyKeys =
-    | 'artifactName'
-    | 'binarySizeBytes'
-    | 'buildTimestamp'
+    | 'bundleId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'entryPoint'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublished'
-    | 'sourceCommitHash'
+    | 'isDeployed'
+    | 'ontologyVerificationState'
+    | 'reactVersion'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly buildArtifacts: $SingleLinkAccessor<SbomDocument>;
-    readonly parentArtifact: ProvenanceRecord.ObjectSet;
+    readonly deployingArtifact: $SingleLinkAccessor<WasmArtifact>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactName'
+     *   display name: 'BundleId'
      */
-    readonly artifactName: $PropType['string'] | undefined;
+    readonly bundleId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BinarySizeBytes'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly binarySizeBytes: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'BuildTimestamp'
-     */
-    readonly buildTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,6 +70,12 @@ export namespace WasmBuildArtifact {
     /**
      *   property status: active
      *
+     *   display name: 'EntryPoint'
+     */
+    readonly entryPoint: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -88,15 +88,27 @@ export namespace WasmBuildArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'IsDeployed'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly isDeployed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceCommitHash'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceCommitHash: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReactVersion'
+     */
+    readonly reactVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace WasmBuildArtifact {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<WasmBuildArtifact, WasmBuildArtifact.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<AppViewBundle, AppViewBundle.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WasmBuildArtifact.Props = keyof WasmBuildArtifact.Props,
-  > = $Osdk.Instance<WasmBuildArtifact, OPTIONS, K>;
+    K extends keyof AppViewBundle.Props = keyof AppViewBundle.Props,
+  > = $Osdk.Instance<AppViewBundle, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WasmBuildArtifact.Props = keyof WasmBuildArtifact.Props,
+    K extends keyof AppViewBundle.Props = keyof AppViewBundle.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface WasmBuildArtifact extends $ObjectTypeDefinition {
+export interface AppViewBundle extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'WasmBuildArtifact';
+  apiName: 'AppViewBundle';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: WasmBuildArtifact.ObjectSet;
-    props: WasmBuildArtifact.Props;
-    linksType: WasmBuildArtifact.Links;
-    strictProps: WasmBuildArtifact.StrictProps;
+    objectSet: AppViewBundle.ObjectSet;
+    props: AppViewBundle.Props;
+    linksType: AppViewBundle.Links;
+    strictProps: AppViewBundle.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'WasmBuildArtifact';
-    description: 'A compiled WebAssembly binary produced from ClojureScript source, with provenance and publication metadata.';
-    displayName: 'WASM Build Artifact';
+    apiName: 'AppViewBundle';
+    description: 'A deployable application view (appview/etzhayyim-wasm-sbom-sb0m001x) containing the ClojureScript runtime, React DOM bindings, and public-facing HTML shell.';
+    displayName: 'AppView Bundle';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,14 +160,13 @@ export interface WasmBuildArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      buildArtifacts: $ObjectMetadata.Link<SbomDocument, false>;
-      parentArtifact: $ObjectMetadata.Link<ProvenanceRecord, true>;
+      deployingArtifact: $ObjectMetadata.Link<WasmArtifact, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,21 +175,15 @@ export interface WasmBuildArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactName'
+       *   display name: 'BundleId'
        */
-      artifactName: $PropertyDef<'string', 'nullable', 'single'>;
+      bundleId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BinarySizeBytes'
+       *   display name: 'CanonicalTargetId'
        */
-      binarySizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BuildTimestamp'
-       */
-      buildTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,6 +205,12 @@ export interface WasmBuildArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntryPoint'
+       */
+      entryPoint: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -212,15 +223,27 @@ export interface WasmBuildArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'IsDeployed'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDeployed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceCommitHash'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceCommitHash: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReactVersion'
+       */
+      reactVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,7 +257,7 @@ export interface WasmBuildArtifact extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.WasmBuildArtifact';
+    rid: 'ri.AppViewBundle';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -242,13 +265,13 @@ export interface WasmBuildArtifact extends $ObjectTypeDefinition {
   };
 }
 
-export const WasmBuildArtifact = {
+export const AppViewBundle = {
   type: 'object',
-  apiName: 'WasmBuildArtifact',
+  apiName: 'AppViewBundle',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.WasmBuildArtifact',
+    rid: 'ri.AppViewBundle',
   },
-} satisfies WasmBuildArtifact & { internalDoNotUseMetadata: { rid: string } } as WasmBuildArtifact;
+} satisfies AppViewBundle & { internalDoNotUseMetadata: { rid: string } } as AppViewBundle;

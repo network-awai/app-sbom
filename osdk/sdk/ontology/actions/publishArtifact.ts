@@ -8,13 +8,13 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace evaluateSlaCompliance {
+export namespace publishArtifact {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    allowedLicenses: {
-      displayName: 'AllowedLicenses';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -23,16 +23,16 @@ export namespace evaluateSlaCompliance {
       nullable: false;
       type: 'timestamp';
     };
+    digest: {
+      displayName: 'Digest';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
-    };
-    enforcementEnabled: {
-      displayName: 'EnforcementEnabled';
-      multiplicity: false;
-      nullable: true;
       type: 'boolean';
     };
     entityId: {
@@ -53,22 +53,34 @@ export namespace evaluateSlaCompliance {
       nullable: false;
       type: 'string';
     };
-    lastEvaluatedAt: {
-      displayName: 'LastEvaluatedAt';
+    isRollbackEligible: {
+      displayName: 'IsRollbackEligible';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    publicationTimestamp: {
+      displayName: 'PublicationTimestamp';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
     };
-    maxVulnerabilityScore: {
-      displayName: 'MaxVulnerabilityScore';
+    registryUrl: {
+      displayName: 'RegistryUrl';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
     };
-    policyName: {
-      displayName: 'PolicyName';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,16 +98,16 @@ export namespace evaluateSlaCompliance {
   };
 
   /**
-   * Run the sbom_sla WASM module to evaluate whether current dependencies meet the SLA policy thresholds.
+   * Publish a validated WASM artifact to the registry and create a publication record with rollback eligibility.
    */
   export interface Params {
-    readonly allowedLicenses: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+    readonly digest?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly enforcementEnabled?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -103,11 +115,15 @@ export namespace evaluateSlaCompliance {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastEvaluatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isRollbackEligible: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly maxVulnerabilityScore: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly policyName: ActionParam.PrimitiveType<'string'>;
+    readonly publicationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly registryUrl: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +133,70 @@ export namespace evaluateSlaCompliance {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run the sbom_sla WASM module to evaluate whether current dependencies meet the SLA policy thresholds.
+     * Publish a validated WASM artifact to the registry and create a publication record with rollback eligibility.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: evaluateSlaCompliance.Params,
+      args: publishArtifact.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<evaluateSlaCompliance.Params>,
+      args: ReadonlyArray<publishArtifact.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Run the sbom_sla WASM module to evaluate whether current dependencies meet the SLA policy thresholds.
+ * Publish a validated WASM artifact to the registry and create a publication record with rollback eligibility.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} allowedLicenses
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} [digest]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"boolean">} [enforcementEnabled]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastEvaluatedAt]
- * @param {ActionParam.PrimitiveType<"double">} maxVulnerabilityScore
- * @param {ActionParam.PrimitiveType<"string">} policyName
+ * @param {ActionParam.PrimitiveType<"boolean">} isRollbackEligible
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} publicationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} registryUrl
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface evaluateSlaCompliance extends ActionDefinition<evaluateSlaCompliance.Signatures> {
+export interface publishArtifact extends ActionDefinition<publishArtifact.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'evaluateSlaCompliance';
-    description: 'Run the sbom_sla WASM module to evaluate whether current dependencies meet the SLA policy thresholds.';
-    displayName: 'Evaluate SLA Compliance';
+    apiName: 'publishArtifact';
+    description: 'Publish a validated WASM artifact to the registry and create a publication record with rollback eligibility.';
+    displayName: 'Publish Artifact';
     modifiedEntities: {
-      SlaPolicy: {
+      PublicationRecord: {
         created: true;
         modified: false;
       };
     };
-    parameters: evaluateSlaCompliance.ParamsDefinition;
-    rid: 'ri.action.evaluate-sla-compliance';
+    parameters: publishArtifact.ParamsDefinition;
+    rid: 'ri.action.publish-artifact';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'evaluate-sla-compliance';
+    unsanitizedApiName: 'publish-artifact';
 
-    signatures: evaluateSlaCompliance.Signatures;
+    signatures: publishArtifact.Signatures;
   };
-  apiName: 'evaluateSlaCompliance';
+  apiName: 'publishArtifact';
   type: 'action';
-  unsanitizedApiName: 'evaluate-sla-compliance';
+  unsanitizedApiName: 'publish-artifact';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const evaluateSlaCompliance: evaluateSlaCompliance = {
-  apiName: 'evaluateSlaCompliance',
+export const publishArtifact: publishArtifact = {
+  apiName: 'publishArtifact',
   type: 'action',
-  unsanitizedApiName: 'evaluate-sla-compliance',
+  unsanitizedApiName: 'publish-artifact',
   osdkMetadata: $osdkMetadata,
 };

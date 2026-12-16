@@ -8,20 +8,26 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace generateSbom {
+export namespace enforceSlaPolicy {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    complianceRate: {
+      displayName: 'ComplianceRate';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    documentFormat: {
-      displayName: 'DocumentFormat';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,29 +47,35 @@ export namespace generateSbom {
       nullable: false;
       type: 'string';
     };
-    generatedAt: {
-      displayName: 'GeneratedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    totalComponents: {
-      displayName: 'TotalComponents';
+    maxLatencyMs: {
+      displayName: 'MaxLatencyMs';
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    policyName: {
+      displayName: 'PolicyName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,12 +92,14 @@ export namespace generateSbom {
   };
 
   /**
-   * Trigger generation of a new SBOM document by analyzing the dependency tree of a WASM build.
+   * Evaluate a WASM artifact against the active SLA policy and record compliance or violation status.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly documentFormat: ActionParam.PrimitiveType<'string'>;
+    readonly complianceRate: ActionParam.PrimitiveType<'double'>;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -93,13 +107,15 @@ export namespace generateSbom {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly generatedAt: ActionParam.PrimitiveType<'timestamp'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly maxLatencyMs: ActionParam.PrimitiveType<'integer'>;
 
-    readonly totalComponents: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly policyName: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,67 +125,69 @@ export namespace generateSbom {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Trigger generation of a new SBOM document by analyzing the dependency tree of a WASM build.
+     * Evaluate a WASM artifact against the active SLA policy and record compliance or violation status.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: generateSbom.Params,
+      args: enforceSlaPolicy.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<generateSbom.Params>,
+      args: ReadonlyArray<enforceSlaPolicy.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Trigger generation of a new SBOM document by analyzing the dependency tree of a WASM build.
+ * Evaluate a WASM artifact against the active SLA policy and record compliance or violation status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} complianceRate
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} documentFormat
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} generatedAt
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"integer">} totalComponents
+ * @param {ActionParam.PrimitiveType<"integer">} maxLatencyMs
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} policyName
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface generateSbom extends ActionDefinition<generateSbom.Signatures> {
+export interface enforceSlaPolicy extends ActionDefinition<enforceSlaPolicy.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'generateSbom';
-    description: 'Trigger generation of a new SBOM document by analyzing the dependency tree of a WASM build.';
-    displayName: 'Generate SBOM';
+    apiName: 'enforceSlaPolicy';
+    description: 'Evaluate a WASM artifact against the active SLA policy and record compliance or violation status.';
+    displayName: 'Enforce SLA Policy';
     modifiedEntities: {
-      SbomDocument: {
+      SlaPolicy: {
         created: true;
         modified: false;
       };
     };
-    parameters: generateSbom.ParamsDefinition;
-    rid: 'ri.action.generate-sbom';
+    parameters: enforceSlaPolicy.ParamsDefinition;
+    rid: 'ri.action.enforce-sla-policy';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'generate-sbom';
+    unsanitizedApiName: 'enforce-sla-policy';
 
-    signatures: generateSbom.Signatures;
+    signatures: enforceSlaPolicy.Signatures;
   };
-  apiName: 'generateSbom';
+  apiName: 'enforceSlaPolicy';
   type: 'action';
-  unsanitizedApiName: 'generate-sbom';
+  unsanitizedApiName: 'enforce-sla-policy';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const generateSbom: generateSbom = {
-  apiName: 'generateSbom',
+export const enforceSlaPolicy: enforceSlaPolicy = {
+  apiName: 'enforceSlaPolicy',
   type: 'action',
-  unsanitizedApiName: 'generate-sbom',
+  unsanitizedApiName: 'enforce-sla-policy',
   osdkMetadata: $osdkMetadata,
 };
