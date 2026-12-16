@@ -1,23 +1,32 @@
 {
   "actionTypes": {
-    "evaluate-sla-compliance": {
-      "apiName": "evaluate-sla-compliance",
-      "description": "Run the sbom_sla WASM module to evaluate whether current dependencies meet the SLA policy thresholds.",
-      "displayName": "Evaluate SLA Compliance",
+    "deploy-app-view": {
+      "apiName": "deploy-app-view",
+      "description": "Deploy a validated app view bundle to the target environment, linking it to its source WASM artifact.",
+      "displayName": "Deploy App View",
       "operations": [
         {
-          "objectTypeApiName": "SlaPolicy",
+          "objectTypeApiName": "AppViewBundle",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "allowedLicenses": {
+        "bundleId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AllowedLicenses",
+          "displayName": "BundleId",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -38,13 +47,189 @@
           "required": true,
           "typeClasses": []
         },
-        "enforcementEnabled": {
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "entryPoint": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntryPoint",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isDeployed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "EnforcementEnabled",
+          "displayName": "IsDeployed",
           "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "reactVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReactVersion",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.deploy-app-view",
+      "status": "ACTIVE"
+    },
+    "enforce-sla-policy": {
+      "apiName": "enforce-sla-policy",
+      "description": "Evaluate a WASM artifact against the active SLA policy and record compliance or violation status.",
+      "displayName": "Enforce SLA Policy",
+      "operations": [
+        {
+          "objectTypeApiName": "SlaPolicy",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "complianceRate": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ComplianceRate",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
           "typeClasses": []
         },
         "entityId": {
@@ -118,22 +303,22 @@
             }
           }
         },
-        "lastEvaluatedAt": {
+        "maxLatencyMs": {
           "dataType": {
-            "type": "timestamp"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "LastEvaluatedAt",
-          "required": false,
+          "displayName": "MaxLatencyMs",
+          "required": true,
           "typeClasses": []
         },
-        "maxVulnerabilityScore": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "MaxVulnerabilityScore",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "policyName": {
@@ -143,6 +328,15 @@
           "description": "",
           "displayName": "PolicyName",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -164,20 +358,29 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.evaluate-sla-compliance",
+      "rid": "ri.action.enforce-sla-policy",
       "status": "ACTIVE"
     },
-    "generate-sbom": {
-      "apiName": "generate-sbom",
-      "description": "Trigger generation of a new SBOM document by analyzing the dependency tree of a WASM build.",
-      "displayName": "Generate SBOM",
+    "publish-artifact": {
+      "apiName": "publish-artifact",
+      "description": "Publish a validated WASM artifact to the registry and create a publication record with rollback eligibility.",
+      "displayName": "Publish Artifact",
       "operations": [
         {
-          "objectTypeApiName": "SbomDocument",
+          "objectTypeApiName": "PublicationRecord",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -187,12 +390,206 @@
           "required": true,
           "typeClasses": []
         },
-        "documentFormat": {
+        "digest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DocumentFormat",
+          "displayName": "Digest",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isRollbackEligible": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsRollbackEligible",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "publicationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PublicationTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "registryUrl": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RegistryUrl",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.publish-artifact",
+      "status": "ACTIVE"
+    },
+    "register-wasm-artifact": {
+      "apiName": "register-wasm-artifact",
+      "description": "Register a newly compiled WASM binary into the ontology with build metadata and initial validation status.",
+      "displayName": "Register WASM Artifact",
+      "operations": [
+        {
+          "objectTypeApiName": "WasmArtifact",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "artifactName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ArtifactName",
+          "required": true,
+          "typeClasses": []
+        },
+        "buildTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "BuildTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
           "required": true,
           "typeClasses": []
         },
@@ -241,14 +638,181 @@
             }
           }
         },
-        "generatedAt": {
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isPublicationReady": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsPublicationReady",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceLanguage": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceLanguage",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "GeneratedAt",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        }
+      },
+      "rid": "ri.action.register-wasm-artifact",
+      "status": "ACTIVE"
+    },
+    "verify-provenance": {
+      "apiName": "verify-provenance",
+      "description": "Cryptographically verify the provenance chain for a WASM artifact, confirming source commit and toolchain integrity.",
+      "displayName": "Verify Provenance",
+      "operations": [
+        {
+          "objectTypeApiName": "ProvenanceRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "buildTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "BuildTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
         },
         "governanceStatus": {
           "dataType": {
@@ -294,12 +858,39 @@
           "required": false,
           "typeClasses": []
         },
-        "totalComponents": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TotalComponents",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceCommitSha": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceCommitSha",
+          "required": true,
+          "typeClasses": []
+        },
+        "toolchainVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ToolchainVersion",
           "required": true,
           "typeClasses": []
         },
@@ -322,606 +913,115 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.generate-sbom",
-      "status": "ACTIVE"
-    },
-    "publish-wasm-artifact": {
-      "apiName": "publish-wasm-artifact",
-      "description": "Mark a compiled WASM artifact as published and record its publication metadata.",
-      "displayName": "Publish WASM Artifact",
-      "operations": [
-        {
-          "objectTypeApiName": "WasmBuildArtifact",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "artifactName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ArtifactName",
-          "required": true,
-          "typeClasses": []
-        },
-        "binarySizeBytes": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "BinarySizeBytes",
-          "required": true,
-          "typeClasses": []
-        },
-        "buildTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "BuildTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isPublished": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsPublished",
-          "required": false,
-          "typeClasses": []
-        },
-        "sourceCommitHash": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SourceCommitHash",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.publish-wasm-artifact",
-      "status": "ACTIVE"
-    },
-    "record-provenance": {
-      "apiName": "record-provenance",
-      "description": "Capture and store provenance metadata for a WASM build artifact including builder identity and environment hash.",
-      "displayName": "Record Provenance",
-      "operations": [
-        {
-          "objectTypeApiName": "ProvenanceRecord",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "buildEnvironmentHash": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "BuildEnvironmentHash",
-          "required": true,
-          "typeClasses": []
-        },
-        "builderIdentity": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "BuilderIdentity",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isReproducible": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsReproducible",
-          "required": false,
-          "typeClasses": []
-        },
-        "provenanceTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ProvenanceTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.record-provenance",
-      "status": "ACTIVE"
-    },
-    "run-dependency-match": {
-      "apiName": "run-dependency-match",
-      "description": "Execute the sbom_match WASM module to match a dependency component against vulnerability and license databases.",
-      "displayName": "Run Dependency Match",
-      "operations": [
-        {
-          "objectTypeApiName": "MatchResult",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isExactMatch": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsExactMatch",
-          "required": false,
-          "typeClasses": []
-        },
-        "matchConfidence": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "MatchConfidence",
-          "required": true,
-          "typeClasses": []
-        },
-        "matchSource": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "MatchSource",
-          "required": true,
-          "typeClasses": []
-        },
-        "matchedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "MatchedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.run-dependency-match",
+      "rid": "ri.action.verify-provenance",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-sbom under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
-    "DependencyComponent": {
+    "AppViewBundle": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -930,37 +1030,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "componentEntries",
+          "apiName": "deployingArtifact",
           "cardinality": "ONE",
-          "displayName": "componentEntries",
+          "displayName": "deployingArtifact",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SbomDocument.contains-component.DependencyComponent",
-          "objectTypeApiName": "SbomDocument",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "parentComponent",
-          "cardinality": "MANY",
-          "displayName": "parentComponent",
-          "linkTypeRid": "ri.DependencyComponent.matched-against.MatchResult",
-          "objectTypeApiName": "MatchResult",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "parentComponentViaGovernedByPolicy",
-          "cardinality": "MANY",
-          "displayName": "parentComponentViaGovernedByPolicy",
-          "linkTypeRid": "ri.DependencyComponent.governed-by-policy.SlaPolicy",
-          "objectTypeApiName": "SlaPolicy",
+          "linkTypeRid": "ri.WasmArtifact.deploys-bundle.AppViewBundle",
+          "objectTypeApiName": "WasmArtifact",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "DependencyComponent",
+        "apiName": "AppViewBundle",
         "datasources": [],
-        "description": "An individual library or package dependency tracked within an SBOM.",
-        "displayName": "Dependency Component",
+        "description": "A deployable application view (appview/etzhayyim-wasm-sbom-sb0m001x) containing the ClojureScript runtime, React DOM bindings, and public-facing HTML shell.",
+        "displayName": "AppView Bundle",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -969,12 +1053,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "bundleId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BundleId",
+            "rid": "ri.AppViewBundle.bundleId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AppViewBundle.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.DependencyComponent.createdAt",
+            "rid": "ri.AppViewBundle.createdAt",
             "status": {
               "type": "active"
             },
@@ -986,7 +1094,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.DependencyComponent.egressPermitted",
+            "rid": "ri.AppViewBundle.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -998,7 +1106,19 @@
               "type": "string"
             },
             "displayName": "EntityId",
-            "rid": "ri.DependencyComponent.entityId",
+            "rid": "ri.AppViewBundle.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entryPoint": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntryPoint",
+            "rid": "ri.AppViewBundle.entryPoint",
             "status": {
               "type": "active"
             },
@@ -1010,7 +1130,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.DependencyComponent.executionMode",
+            "rid": "ri.AppViewBundle.executionMode",
             "status": {
               "type": "active"
             },
@@ -1022,55 +1142,55 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.DependencyComponent.governanceStatus",
+            "rid": "ri.AppViewBundle.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hasKnownVulnerability": {
+          "isDeployed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "HasKnownVulnerability",
-            "rid": "ri.DependencyComponent.hasKnownVulnerability",
+            "displayName": "IsDeployed",
+            "rid": "ri.AppViewBundle.isDeployed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "licenseIdentifier": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LicenseIdentifier",
-            "rid": "ri.DependencyComponent.licenseIdentifier",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AppViewBundle.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "packageName": {
+          "reactVersion": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PackageName",
-            "rid": "ri.DependencyComponent.packageName",
+            "displayName": "ReactVersion",
+            "rid": "ri.AppViewBundle.reactVersion",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "packageVersion": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PackageVersion",
-            "rid": "ri.DependencyComponent.packageVersion",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AppViewBundle.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1082,7 +1202,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.DependencyComponent.updatedAt",
+            "rid": "ri.AppViewBundle.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1094,19 +1214,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.DependencyComponent.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "vulnerabilityScore": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "VulnerabilityScore",
-            "rid": "ri.DependencyComponent.vulnerabilityScore",
+            "rid": "ri.AppViewBundle.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1114,181 +1222,7 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.DependencyComponent",
-        "status": "ACTIVE",
-        "titleProperty": "entityId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "MatchResult": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "matchResults",
-          "cardinality": "ONE",
-          "displayName": "matchResults",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DependencyComponent.matched-against.MatchResult",
-          "objectTypeApiName": "DependencyComponent",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "MatchResult",
-        "datasources": [],
-        "description": "Result of matching a dependency component against a known vulnerability or license database.",
-        "displayName": "SBOM Match Result",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "entityId",
-        "properties": {
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.MatchResult.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.MatchResult.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.MatchResult.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.MatchResult.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.MatchResult.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isExactMatch": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsExactMatch",
-            "rid": "ri.MatchResult.isExactMatch",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "matchConfidence": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "MatchConfidence",
-            "rid": "ri.MatchResult.matchConfidence",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "matchSource": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "MatchSource",
-            "rid": "ri.MatchResult.matchSource",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "matchedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "MatchedAt",
-            "rid": "ri.MatchResult.matchedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.MatchResult.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.MatchResult.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.MatchResult",
+        "rid": "ri.AppViewBundle",
         "status": "ACTIVE",
         "titleProperty": "entityId"
       },
@@ -1297,7 +1231,7 @@
     "ProvenanceRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1306,12 +1240,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "provenanceRecords",
-          "cardinality": "ONE",
-          "displayName": "provenanceRecords",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.WasmBuildArtifact.has-provenance.ProvenanceRecord",
-          "objectTypeApiName": "WasmBuildArtifact",
+          "apiName": "artifacts",
+          "cardinality": "MANY",
+          "displayName": "artifacts",
+          "linkTypeRid": "ri.ProvenanceRecord.provenance-of.WasmArtifact",
+          "objectTypeApiName": "WasmArtifact",
           "status": "ACTIVE"
         }
       ],
@@ -1319,7 +1252,7 @@
         "aliases": [],
         "apiName": "ProvenanceRecord",
         "datasources": [],
-        "description": "Provenance metadata tracking the origin, build environment, and reproducibility of a WASM artifact.",
+        "description": "EDN-encoded provenance metadata binding a WASM artifact to its source commit, build environment, and toolchain version.",
         "displayName": "Provenance Record",
         "icon": {
           "color": "#2D72D2",
@@ -1329,24 +1262,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "buildEnvironmentHash": {
+          "buildTimestamp": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "BuildEnvironmentHash",
-            "rid": "ri.ProvenanceRecord.buildEnvironmentHash",
+            "displayName": "BuildTimestamp",
+            "rid": "ri.ProvenanceRecord.buildTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "builderIdentity": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BuilderIdentity",
-            "rid": "ri.ProvenanceRecord.builderIdentity",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProvenanceRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1413,24 +1346,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isReproducible": {
+          "isVerified": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsReproducible",
-            "rid": "ri.ProvenanceRecord.isReproducible",
+            "displayName": "IsVerified",
+            "rid": "ri.ProvenanceRecord.isVerified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "provenanceTimestamp": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ProvenanceTimestamp",
-            "rid": "ri.ProvenanceRecord.provenanceTimestamp",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProvenanceRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProvenanceRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceCommitSha": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceCommitSha",
+            "rid": "ri.ProvenanceRecord.sourceCommitSha",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "toolchainVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ToolchainVersion",
+            "rid": "ri.ProvenanceRecord.toolchainVersion",
             "status": {
               "type": "active"
             },
@@ -1468,10 +1437,10 @@
       },
       "sharedPropertyTypeMapping": {}
     },
-    "SbomDocument": {
+    "PublicationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1480,28 +1449,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentDocument",
+          "apiName": "artifacts",
           "cardinality": "MANY",
-          "displayName": "parentDocument",
-          "linkTypeRid": "ri.SbomDocument.contains-component.DependencyComponent",
-          "objectTypeApiName": "DependencyComponent",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "parentDocumentViaProducedArtifact",
-          "cardinality": "MANY",
-          "displayName": "parentDocumentViaProducedArtifact",
-          "linkTypeRid": "ri.SbomDocument.produced-artifact.WasmBuildArtifact",
-          "objectTypeApiName": "WasmBuildArtifact",
+          "displayName": "artifacts",
+          "linkTypeRid": "ri.PublicationRecord.publication-of.WasmArtifact",
+          "objectTypeApiName": "WasmArtifact",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "SbomDocument",
+        "apiName": "PublicationRecord",
         "datasources": [],
-        "description": "A generated software bill-of-materials artifact describing the full dependency tree of an application build.",
-        "displayName": "SBOM Document",
+        "description": "EDN-encoded publication metadata recording when and where a WASM artifact was published to the artifact registry.",
+        "displayName": "Publication Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1510,24 +1471,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.SbomDocument.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PublicationRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "documentFormat": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.PublicationRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "digest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DocumentFormat",
-            "rid": "ri.SbomDocument.documentFormat",
+            "displayName": "Digest",
+            "rid": "ri.PublicationRecord.digest",
             "status": {
               "type": "active"
             },
@@ -1539,7 +1512,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.SbomDocument.egressPermitted",
+            "rid": "ri.PublicationRecord.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1551,7 +1524,7 @@
               "type": "string"
             },
             "displayName": "EntityId",
-            "rid": "ri.SbomDocument.entityId",
+            "rid": "ri.PublicationRecord.entityId",
             "status": {
               "type": "active"
             },
@@ -1563,19 +1536,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.SbomDocument.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "generatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "GeneratedAt",
-            "rid": "ri.SbomDocument.generatedAt",
+            "rid": "ri.PublicationRecord.executionMode",
             "status": {
               "type": "active"
             },
@@ -1587,31 +1548,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.SbomDocument.governanceStatus",
+            "rid": "ri.PublicationRecord.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
+          "isRollbackEligible": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsVerified",
-            "rid": "ri.SbomDocument.isVerified",
+            "displayName": "IsRollbackEligible",
+            "rid": "ri.PublicationRecord.isRollbackEligible",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalComponents": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "TotalComponents",
-            "rid": "ri.SbomDocument.totalComponents",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PublicationRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PublicationTimestamp",
+            "rid": "ri.PublicationRecord.publicationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registryUrl": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RegistryUrl",
+            "rid": "ri.PublicationRecord.registryUrl",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PublicationRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1623,7 +1620,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.SbomDocument.updatedAt",
+            "rid": "ri.PublicationRecord.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1635,7 +1632,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.SbomDocument.validationDigest",
+            "rid": "ri.PublicationRecord.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1643,16 +1640,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.SbomDocument",
+        "rid": "ri.PublicationRecord",
         "status": "ACTIVE",
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "SlaPolicy": {
+    "SbomMatchRule": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1661,12 +1658,208 @@
       },
       "linkTypes": [
         {
-          "apiName": "applicablePolicies",
-          "cardinality": "ONE",
-          "displayName": "applicablePolicies",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DependencyComponent.governed-by-policy.SlaPolicy",
-          "objectTypeApiName": "DependencyComponent",
+          "apiName": "artifacts",
+          "cardinality": "MANY",
+          "displayName": "artifacts",
+          "linkTypeRid": "ri.SbomMatchRule.governs-match.WasmArtifact",
+          "objectTypeApiName": "WasmArtifact",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "SbomMatchRule",
+        "datasources": [],
+        "description": "A declarative rule set (aiueos/sbom-match.edn) governing how dependency SBOM entries are matched against known vulnerability databases.",
+        "displayName": "SBOM Match Rule",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SbomMatchRule.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.SbomMatchRule.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.SbomMatchRule.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SbomMatchRule.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.SbomMatchRule.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.SbomMatchRule.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "matchThreshold": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MatchThreshold",
+            "rid": "ri.SbomMatchRule.matchThreshold",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SbomMatchRule.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SbomMatchRule.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ruleSetName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RuleSetName",
+            "rid": "ri.SbomMatchRule.ruleSetName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "statusLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StatusLabel",
+            "rid": "ri.SbomMatchRule.statusLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.SbomMatchRule.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.SbomMatchRule.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.SbomMatchRule",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "SlaPolicy": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "artifacts",
+          "cardinality": "MANY",
+          "displayName": "artifacts",
+          "linkTypeRid": "ri.SlaPolicy.governs-sla.WasmArtifact",
+          "objectTypeApiName": "WasmArtifact",
           "status": "ACTIVE"
         }
       ],
@@ -1674,7 +1867,7 @@
         "aliases": [],
         "apiName": "SlaPolicy",
         "datasources": [],
-        "description": "A service-level agreement policy governing dependency quality, vulnerability thresholds, and compliance requirements.",
+        "description": "A service-level agreement policy (aiueos/sbom-sla.edn) defining compliance thresholds and escalation criteria for SBOM verification pipelines.",
         "displayName": "SLA Policy",
         "icon": {
           "color": "#2D72D2",
@@ -1684,12 +1877,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "allowedLicenses": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AllowedLicenses",
-            "rid": "ri.SlaPolicy.allowedLicenses",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SlaPolicy.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "complianceRate": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ComplianceRate",
+            "rid": "ri.SlaPolicy.complianceRate",
             "status": {
               "type": "active"
             },
@@ -1714,18 +1919,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.SlaPolicy.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "enforcementEnabled": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EnforcementEnabled",
-            "rid": "ri.SlaPolicy.enforcementEnabled",
             "status": {
               "type": "active"
             },
@@ -1768,24 +1961,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastEvaluatedAt": {
+          "maxLatencyMs": {
             "dataType": {
-              "type": "timestamp"
+              "type": "integer"
             },
-            "displayName": "LastEvaluatedAt",
-            "rid": "ri.SlaPolicy.lastEvaluatedAt",
+            "displayName": "MaxLatencyMs",
+            "rid": "ri.SlaPolicy.maxLatencyMs",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "maxVulnerabilityScore": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "MaxVulnerabilityScore",
-            "rid": "ri.SlaPolicy.maxVulnerabilityScore",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SlaPolicy.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1798,6 +1991,18 @@
             },
             "displayName": "PolicyName",
             "rid": "ri.SlaPolicy.policyName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SlaPolicy.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1835,10 +2040,10 @@
       },
       "sharedPropertyTypeMapping": {}
     },
-    "WasmBuildArtifact": {
+    "WasmArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1847,29 +2052,74 @@
       },
       "linkTypes": [
         {
-          "apiName": "buildArtifacts",
+          "apiName": "provenanceRecord",
           "cardinality": "ONE",
-          "displayName": "buildArtifacts",
+          "displayName": "provenanceRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SbomDocument.produced-artifact.WasmBuildArtifact",
-          "objectTypeApiName": "SbomDocument",
+          "linkTypeRid": "ri.ProvenanceRecord.provenance-of.WasmArtifact",
+          "objectTypeApiName": "ProvenanceRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "parentArtifact",
+          "apiName": "publicationRecord",
+          "cardinality": "ONE",
+          "displayName": "publicationRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PublicationRecord.publication-of.WasmArtifact",
+          "objectTypeApiName": "PublicationRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "governingRule",
+          "cardinality": "ONE",
+          "displayName": "governingRule",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SbomMatchRule.governs-match.WasmArtifact",
+          "objectTypeApiName": "SbomMatchRule",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "governingPolicy",
+          "cardinality": "ONE",
+          "displayName": "governingPolicy",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SlaPolicy.governs-sla.WasmArtifact",
+          "objectTypeApiName": "SlaPolicy",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "bundles",
           "cardinality": "MANY",
-          "displayName": "parentArtifact",
-          "linkTypeRid": "ri.WasmBuildArtifact.has-provenance.ProvenanceRecord",
-          "objectTypeApiName": "ProvenanceRecord",
+          "displayName": "bundles",
+          "linkTypeRid": "ri.WasmArtifact.deploys-bundle.AppViewBundle",
+          "objectTypeApiName": "AppViewBundle",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.app-sbom-wasm-supply-chain-to-repository-anchor.WasmArtifact",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.app-sbom-wasm-supply-chain-to-canonical-parent.WasmArtifact",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "WasmBuildArtifact",
+        "apiName": "WasmArtifact",
         "datasources": [],
-        "description": "A compiled WebAssembly binary produced from ClojureScript source, with provenance and publication metadata.",
-        "displayName": "WASM Build Artifact",
+        "description": "A compiled WebAssembly binary produced from ClojureScript source, representing either the SBOM matcher or SLA evaluator.",
+        "displayName": "WASM Artifact",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1883,19 +2133,7 @@
               "type": "string"
             },
             "displayName": "ArtifactName",
-            "rid": "ri.WasmBuildArtifact.artifactName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "binarySizeBytes": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "BinarySizeBytes",
-            "rid": "ri.WasmBuildArtifact.binarySizeBytes",
+            "rid": "ri.WasmArtifact.artifactName",
             "status": {
               "type": "active"
             },
@@ -1907,7 +2145,19 @@
               "type": "timestamp"
             },
             "displayName": "BuildTimestamp",
-            "rid": "ri.WasmBuildArtifact.buildTimestamp",
+            "rid": "ri.WasmArtifact.buildTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WasmArtifact.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1919,7 +2169,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.WasmBuildArtifact.createdAt",
+            "rid": "ri.WasmArtifact.createdAt",
             "status": {
               "type": "active"
             },
@@ -1931,7 +2181,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.WasmBuildArtifact.egressPermitted",
+            "rid": "ri.WasmArtifact.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1943,7 +2193,7 @@
               "type": "string"
             },
             "displayName": "EntityId",
-            "rid": "ri.WasmBuildArtifact.entityId",
+            "rid": "ri.WasmArtifact.entityId",
             "status": {
               "type": "active"
             },
@@ -1955,7 +2205,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.WasmBuildArtifact.executionMode",
+            "rid": "ri.WasmArtifact.executionMode",
             "status": {
               "type": "active"
             },
@@ -1967,31 +2217,55 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.WasmBuildArtifact.governanceStatus",
+            "rid": "ri.WasmArtifact.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublished": {
+          "isPublicationReady": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPublished",
-            "rid": "ri.WasmBuildArtifact.isPublished",
+            "displayName": "IsPublicationReady",
+            "rid": "ri.WasmArtifact.isPublicationReady",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceCommitHash": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceCommitHash",
-            "rid": "ri.WasmBuildArtifact.sourceCommitHash",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WasmArtifact.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WasmArtifact.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceLanguage": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceLanguage",
+            "rid": "ri.WasmArtifact.sourceLanguage",
             "status": {
               "type": "active"
             },
@@ -2003,7 +2277,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.WasmBuildArtifact.updatedAt",
+            "rid": "ri.WasmArtifact.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2015,7 +2289,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.WasmBuildArtifact.validationDigest",
+            "rid": "ri.WasmArtifact.validationDigest",
             "status": {
               "type": "active"
             },
@@ -2023,59 +2297,181 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.WasmBuildArtifact",
+        "rid": "ri.WasmArtifact",
         "status": "ACTIVE",
         "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "appSbomWasmSupplyChainGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "appSbomWasmSupplyChainGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.app-sbom-wasm-supply-chain-to-repository-anchor.WasmArtifact",
+          "objectTypeApiName": "WasmArtifact",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "appSbomWasmSupplyChainDomainItems",
+          "cardinality": "MANY",
+          "displayName": "appSbomWasmSupplyChainDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.app-sbom-wasm-supply-chain-to-canonical-parent.WasmArtifact",
+          "objectTypeApiName": "WasmArtifact",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppSbom",
-    "description": "Ontology for software bill-of-materials generation, dependency matching, and SLA compliance tracking across ClojureScript/WASM application builds.",
-    "displayName": "Application SBOM",
+    "description": "Ontology for governing WASM-compiled SBOM matching and SLA compliance artifacts within the network-awai/app-sbom supply-chain verification pipeline.",
+    "displayName": "App SBOM WASM Supply Chain",
     "rid": "ri.ontology.main.ontology.network-awai-app-sbom-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

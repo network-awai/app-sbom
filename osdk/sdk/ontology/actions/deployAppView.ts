@@ -8,19 +8,19 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace recordProvenance {
+export namespace deployAppView {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    buildEnvironmentHash: {
-      displayName: 'BuildEnvironmentHash';
+    bundleId: {
+      displayName: 'BundleId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    builderIdentity: {
-      displayName: 'BuilderIdentity';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -41,6 +41,12 @@ export namespace recordProvenance {
       nullable: false;
       type: 'string';
     };
+    entryPoint: {
+      displayName: 'EntryPoint';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,17 +59,29 @@ export namespace recordProvenance {
       nullable: false;
       type: 'string';
     };
-    isReproducible: {
-      displayName: 'IsReproducible';
+    isDeployed: {
+      displayName: 'IsDeployed';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    provenanceTimestamp: {
-      displayName: 'ProvenanceTimestamp';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reactVersion: {
+      displayName: 'ReactVersion';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,12 +98,12 @@ export namespace recordProvenance {
   };
 
   /**
-   * Capture and store provenance metadata for a WASM build artifact including builder identity and environment hash.
+   * Deploy a validated app view bundle to the target environment, linking it to its source WASM artifact.
    */
   export interface Params {
-    readonly buildEnvironmentHash: ActionParam.PrimitiveType<'string'>;
+    readonly bundleId: ActionParam.PrimitiveType<'string'>;
 
-    readonly builderIdentity: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -93,13 +111,19 @@ export namespace recordProvenance {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
+    readonly entryPoint: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isReproducible?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isDeployed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly provenanceTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reactVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,67 +133,70 @@ export namespace recordProvenance {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Capture and store provenance metadata for a WASM build artifact including builder identity and environment hash.
+     * Deploy a validated app view bundle to the target environment, linking it to its source WASM artifact.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: recordProvenance.Params,
+      args: deployAppView.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<recordProvenance.Params>,
+      args: ReadonlyArray<deployAppView.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Capture and store provenance metadata for a WASM build artifact including builder identity and environment hash.
+ * Deploy a validated app view bundle to the target environment, linking it to its source WASM artifact.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} buildEnvironmentHash
- * @param {ActionParam.PrimitiveType<"string">} builderIdentity
+ * @param {ActionParam.PrimitiveType<"string">} bundleId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"string">} entryPoint
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isReproducible]
- * @param {ActionParam.PrimitiveType<"timestamp">} provenanceTimestamp
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDeployed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} reactVersion
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface recordProvenance extends ActionDefinition<recordProvenance.Signatures> {
+export interface deployAppView extends ActionDefinition<deployAppView.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'recordProvenance';
-    description: 'Capture and store provenance metadata for a WASM build artifact including builder identity and environment hash.';
-    displayName: 'Record Provenance';
+    apiName: 'deployAppView';
+    description: 'Deploy a validated app view bundle to the target environment, linking it to its source WASM artifact.';
+    displayName: 'Deploy App View';
     modifiedEntities: {
-      ProvenanceRecord: {
+      AppViewBundle: {
         created: true;
         modified: false;
       };
     };
-    parameters: recordProvenance.ParamsDefinition;
-    rid: 'ri.action.record-provenance';
+    parameters: deployAppView.ParamsDefinition;
+    rid: 'ri.action.deploy-app-view';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'record-provenance';
+    unsanitizedApiName: 'deploy-app-view';
 
-    signatures: recordProvenance.Signatures;
+    signatures: deployAppView.Signatures;
   };
-  apiName: 'recordProvenance';
+  apiName: 'deployAppView';
   type: 'action';
-  unsanitizedApiName: 'record-provenance';
+  unsanitizedApiName: 'deploy-app-view';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const recordProvenance: recordProvenance = {
-  apiName: 'recordProvenance',
+export const deployAppView: deployAppView = {
+  apiName: 'deployAppView',
   type: 'action',
-  unsanitizedApiName: 'record-provenance',
+  unsanitizedApiName: 'deploy-app-view',
   osdkMetadata: $osdkMetadata,
 };

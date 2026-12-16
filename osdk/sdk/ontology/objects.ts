@@ -1,6 +1,8 @@
-export { DependencyComponent } from './objects/DependencyComponent.js';
-export { MatchResult } from './objects/MatchResult.js';
+export { AppViewBundle } from './objects/AppViewBundle.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { SekaiShushuDomain } from './objects/SekaiShushuDomain.js';
 export { ProvenanceRecord } from './objects/ProvenanceRecord.js';
-export { SbomDocument } from './objects/SbomDocument.js';
+export { PublicationRecord } from './objects/PublicationRecord.js';
+export { SbomMatchRule } from './objects/SbomMatchRule.js';
 export { SlaPolicy } from './objects/SlaPolicy.js';
-export { WasmBuildArtifact } from './objects/WasmBuildArtifact.js';
+export { WasmArtifact } from './objects/WasmArtifact.js';

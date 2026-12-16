@@ -1,0 +1,54 @@
+; Markdown Documentation OaC Manifest for network-awai/app-sbom
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.appsbomwasmsupplychain.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/app-sbom")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 7)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 2320)
+    (:md/sha256 "591a308914fd561df240b6414de87d59b73cd50cd90cef90fa2ed148e0ef53d1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "appview/etzhayyim-wasm-sbom-sb0m001x/README.md")
+    (:md/role :readme)
+    (:md/bytes 4669)
+    (:md/sha256 "9db15f9b1d27749611b0773c5b185b499055d5224d1c326726ca3c8b398c3658"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "appview/etzhayyim-wasm-sbom-sb0m001x/src/README.md")
+    (:md/role :readme)
+    (:md/bytes 1461)
+    (:md/sha256 "419d964731a1e9de0b5ede4280548338fbc4b5904644067fa694c1c4abc0249b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/sbom-match-aiueos-dapp.md")
+    (:md/role :doc)
+    (:md/bytes 2197)
+    (:md/sha256 "098571b61d3277bb5439e9804b7a78e3e724c2b05d050de2c58c14428ff6e0ef"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/sbom-sla-aiueos-dapp.md")
+    (:md/role :doc)
+    (:md/bytes 2543)
+    (:md/sha256 "157426a520d765d1c47d4397bcfeb1ed63eacb2e76f1e193ddc9d9c630f8517a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "kotoba/README.md")
+    (:md/role :readme)
+    (:md/bytes 4868)
+    (:md/sha256 "bc0670fc0cffdb4e1118faf2388e22645274fbc31351daa43205d650b1331bf0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "xrpc-adapter/README.md")
+    (:md/role :readme)
+    (:md/bytes 118)
+    (:md/sha256 "90dff2375f69a11ad2b071600f8d29cd96fc5dc383edead1a13497f55fd36aa5"))
+
+)

@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DependencyComponent } from './DependencyComponent.js';
-import type { WasmBuildArtifact } from './WasmBuildArtifact.js';
+import type { WasmArtifact } from './WasmArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SbomDocument {
+export namespace PublicationRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'documentFormat'
+    | 'digest'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'generatedAt'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'totalComponents'
+    | 'isRollbackEligible'
+    | 'ontologyVerificationState'
+    | 'publicationTimestamp'
+    | 'registryUrl'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentDocument: DependencyComponent.ObjectSet;
-    readonly parentDocumentViaProducedArtifact: WasmBuildArtifact.ObjectSet;
+    readonly artifacts: WasmArtifact.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,9 +52,9 @@ export namespace SbomDocument {
     /**
      *   property status: active
      *
-     *   display name: 'DocumentFormat'
+     *   display name: 'Digest'
      */
-    readonly documentFormat: $PropType['string'] | undefined;
+    readonly digest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,27 +76,39 @@ export namespace SbomDocument {
     /**
      *   property status: active
      *
-     *   display name: 'GeneratedAt'
-     */
-    readonly generatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'IsRollbackEligible'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly isRollbackEligible: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalComponents'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly totalComponents: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublicationTimestamp'
+     */
+    readonly publicationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistryUrl'
+     */
+    readonly registryUrl: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -105,35 +124,35 @@ export namespace SbomDocument {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SbomDocument, SbomDocument.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<PublicationRecord, PublicationRecord.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SbomDocument.Props = keyof SbomDocument.Props,
-  > = $Osdk.Instance<SbomDocument, OPTIONS, K>;
+    K extends keyof PublicationRecord.Props = keyof PublicationRecord.Props,
+  > = $Osdk.Instance<PublicationRecord, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SbomDocument.Props = keyof SbomDocument.Props,
+    K extends keyof PublicationRecord.Props = keyof PublicationRecord.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SbomDocument extends $ObjectTypeDefinition {
+export interface PublicationRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SbomDocument';
+  apiName: 'PublicationRecord';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SbomDocument.ObjectSet;
-    props: SbomDocument.Props;
-    linksType: SbomDocument.Links;
-    strictProps: SbomDocument.StrictProps;
+    objectSet: PublicationRecord.ObjectSet;
+    props: PublicationRecord.Props;
+    linksType: PublicationRecord.Links;
+    strictProps: PublicationRecord.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'SbomDocument';
-    description: 'A generated software bill-of-materials artifact describing the full dependency tree of an application build.';
-    displayName: 'SBOM Document';
+    apiName: 'PublicationRecord';
+    description: 'EDN-encoded publication metadata recording when and where a WASM artifact was published to the artifact registry.';
+    displayName: 'Publication Record';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,19 +160,24 @@ export interface SbomDocument extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentDocument: $ObjectMetadata.Link<DependencyComponent, true>;
-      parentDocumentViaProducedArtifact: $ObjectMetadata.Link<WasmBuildArtifact, true>;
+      artifacts: $ObjectMetadata.Link<WasmArtifact, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,9 +187,9 @@ export interface SbomDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DocumentFormat'
+       *   display name: 'Digest'
        */
-      documentFormat: $PropertyDef<'string', 'nullable', 'single'>;
+      digest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,27 +211,39 @@ export interface SbomDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GeneratedAt'
-       */
-      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'IsRollbackEligible'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isRollbackEligible: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalComponents'
+       *   display name: 'OntologyVerificationState'
        */
-      totalComponents: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublicationTimestamp'
+       */
+      publicationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistryUrl'
+       */
+      registryUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,7 +257,7 @@ export interface SbomDocument extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SbomDocument';
+    rid: 'ri.PublicationRecord';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -229,13 +265,13 @@ export interface SbomDocument extends $ObjectTypeDefinition {
   };
 }
 
-export const SbomDocument = {
+export const PublicationRecord = {
   type: 'object',
-  apiName: 'SbomDocument',
+  apiName: 'PublicationRecord',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SbomDocument',
+    rid: 'ri.PublicationRecord',
   },
-} satisfies SbomDocument & { internalDoNotUseMetadata: { rid: string } } as SbomDocument;
+} satisfies PublicationRecord & { internalDoNotUseMetadata: { rid: string } } as PublicationRecord;

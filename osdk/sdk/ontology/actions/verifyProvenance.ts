@@ -8,26 +8,20 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace publishWasmArtifact {
+export namespace verifyProvenance {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    artifactName: {
-      displayName: 'ArtifactName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    binarySizeBytes: {
-      displayName: 'BinarySizeBytes';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
     buildTimestamp: {
       displayName: 'BuildTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -59,16 +53,34 @@ export namespace publishWasmArtifact {
       nullable: false;
       type: 'string';
     };
-    isPublished: {
-      displayName: 'IsPublished';
+    isVerified: {
+      displayName: 'IsVerified';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    sourceCommitHash: {
-      displayName: 'SourceCommitHash';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceCommitSha: {
+      displayName: 'SourceCommitSha';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    toolchainVersion: {
+      displayName: 'ToolchainVersion';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -86,14 +98,12 @@ export namespace publishWasmArtifact {
   };
 
   /**
-   * Mark a compiled WASM artifact as published and record its publication metadata.
+   * Cryptographically verify the provenance chain for a WASM artifact, confirming source commit and toolchain integrity.
    */
   export interface Params {
-    readonly artifactName: ActionParam.PrimitiveType<'string'>;
-
-    readonly binarySizeBytes: ActionParam.PrimitiveType<'integer'>;
-
     readonly buildTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,9 +115,15 @@ export namespace publishWasmArtifact {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly sourceCommitHash?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceCommitSha: ActionParam.PrimitiveType<'string'>;
+
+    readonly toolchainVersion: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +133,70 @@ export namespace publishWasmArtifact {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a compiled WASM artifact as published and record its publication metadata.
+     * Cryptographically verify the provenance chain for a WASM artifact, confirming source commit and toolchain integrity.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: publishWasmArtifact.Params,
+      args: verifyProvenance.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<publishWasmArtifact.Params>,
+      args: ReadonlyArray<verifyProvenance.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Mark a compiled WASM artifact as published and record its publication metadata.
+ * Cryptographically verify the provenance chain for a WASM artifact, confirming source commit and toolchain integrity.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} artifactName
- * @param {ActionParam.PrimitiveType<"integer">} binarySizeBytes
  * @param {ActionParam.PrimitiveType<"timestamp">} buildTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
- * @param {ActionParam.PrimitiveType<"string">} [sourceCommitHash]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceCommitSha
+ * @param {ActionParam.PrimitiveType<"string">} toolchainVersion
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface publishWasmArtifact extends ActionDefinition<publishWasmArtifact.Signatures> {
+export interface verifyProvenance extends ActionDefinition<verifyProvenance.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'publishWasmArtifact';
-    description: 'Mark a compiled WASM artifact as published and record its publication metadata.';
-    displayName: 'Publish WASM Artifact';
+    apiName: 'verifyProvenance';
+    description: 'Cryptographically verify the provenance chain for a WASM artifact, confirming source commit and toolchain integrity.';
+    displayName: 'Verify Provenance';
     modifiedEntities: {
-      WasmBuildArtifact: {
+      ProvenanceRecord: {
         created: true;
         modified: false;
       };
     };
-    parameters: publishWasmArtifact.ParamsDefinition;
-    rid: 'ri.action.publish-wasm-artifact';
+    parameters: verifyProvenance.ParamsDefinition;
+    rid: 'ri.action.verify-provenance';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'publish-wasm-artifact';
+    unsanitizedApiName: 'verify-provenance';
 
-    signatures: publishWasmArtifact.Signatures;
+    signatures: verifyProvenance.Signatures;
   };
-  apiName: 'publishWasmArtifact';
+  apiName: 'verifyProvenance';
   type: 'action';
-  unsanitizedApiName: 'publish-wasm-artifact';
+  unsanitizedApiName: 'verify-provenance';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const publishWasmArtifact: publishWasmArtifact = {
-  apiName: 'publishWasmArtifact',
+export const verifyProvenance: verifyProvenance = {
+  apiName: 'verifyProvenance',
   type: 'action',
-  unsanitizedApiName: 'publish-wasm-artifact',
+  unsanitizedApiName: 'verify-provenance',
   osdkMetadata: $osdkMetadata,
 };

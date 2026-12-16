@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DependencyComponent } from './DependencyComponent.js';
+import type { WasmArtifact } from './WasmArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,25 +15,33 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MatchResult {
+export namespace SbomMatchRule {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isExactMatch'
-    | 'matchConfidence'
-    | 'matchedAt'
-    | 'matchSource'
+    | 'matchThreshold'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'ruleSetName'
+    | 'statusLabel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly matchResults: $SingleLinkAccessor<DependencyComponent>;
+    readonly artifacts: WasmArtifact.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,27 +75,33 @@ export namespace MatchResult {
     /**
      *   property status: active
      *
-     *   display name: 'IsExactMatch'
+     *   display name: 'MatchThreshold'
      */
-    readonly isExactMatch: $PropType['boolean'] | undefined;
+    readonly matchThreshold: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MatchConfidence'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly matchConfidence: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MatchedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly matchedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MatchSource'
+     *   display name: 'RuleSetName'
      */
-    readonly matchSource: $PropType['string'] | undefined;
+    readonly ruleSetName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StatusLabel'
+     */
+    readonly statusLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,35 +117,35 @@ export namespace MatchResult {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MatchResult, MatchResult.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<SbomMatchRule, SbomMatchRule.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MatchResult.Props = keyof MatchResult.Props,
-  > = $Osdk.Instance<MatchResult, OPTIONS, K>;
+    K extends keyof SbomMatchRule.Props = keyof SbomMatchRule.Props,
+  > = $Osdk.Instance<SbomMatchRule, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MatchResult.Props = keyof MatchResult.Props,
+    K extends keyof SbomMatchRule.Props = keyof SbomMatchRule.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MatchResult extends $ObjectTypeDefinition {
+export interface SbomMatchRule extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MatchResult';
+  apiName: 'SbomMatchRule';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MatchResult.ObjectSet;
-    props: MatchResult.Props;
-    linksType: MatchResult.Links;
-    strictProps: MatchResult.StrictProps;
+    objectSet: SbomMatchRule.ObjectSet;
+    props: SbomMatchRule.Props;
+    linksType: SbomMatchRule.Links;
+    strictProps: SbomMatchRule.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'MatchResult';
-    description: 'Result of matching a dependency component against a known vulnerability or license database.';
-    displayName: 'SBOM Match Result';
+    apiName: 'SbomMatchRule';
+    description: 'A declarative rule set (aiueos/sbom-match.edn) governing how dependency SBOM entries are matched against known vulnerability databases.';
+    displayName: 'SBOM Match Rule';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +153,24 @@ export interface MatchResult extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      matchResults: $ObjectMetadata.Link<DependencyComponent, false>;
+      artifacts: $ObjectMetadata.Link<WasmArtifact, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +204,33 @@ export interface MatchResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsExactMatch'
+       *   display name: 'MatchThreshold'
        */
-      isExactMatch: $PropertyDef<'boolean', 'nullable', 'single'>;
+      matchThreshold: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MatchConfidence'
+       *   display name: 'OntologyVerificationState'
        */
-      matchConfidence: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MatchedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      matchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MatchSource'
+       *   display name: 'RuleSetName'
        */
-      matchSource: $PropertyDef<'string', 'nullable', 'single'>;
+      ruleSetName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StatusLabel'
+       */
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,7 +244,7 @@ export interface MatchResult extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MatchResult';
+    rid: 'ri.SbomMatchRule';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -226,13 +252,13 @@ export interface MatchResult extends $ObjectTypeDefinition {
   };
 }
 
-export const MatchResult = {
+export const SbomMatchRule = {
   type: 'object',
-  apiName: 'MatchResult',
+  apiName: 'SbomMatchRule',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MatchResult',
+    rid: 'ri.SbomMatchRule',
   },
-} satisfies MatchResult & { internalDoNotUseMetadata: { rid: string } } as MatchResult;
+} satisfies SbomMatchRule & { internalDoNotUseMetadata: { rid: string } } as SbomMatchRule;

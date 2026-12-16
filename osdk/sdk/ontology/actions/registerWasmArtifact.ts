@@ -8,9 +8,27 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace runDependencyMatch {
+export namespace registerWasmArtifact {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    artifactName: {
+      displayName: 'ArtifactName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    buildTimestamp: {
+      displayName: 'BuildTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,26 +59,26 @@ export namespace runDependencyMatch {
       nullable: false;
       type: 'string';
     };
-    isExactMatch: {
-      displayName: 'IsExactMatch';
+    isPublicationReady: {
+      displayName: 'IsPublicationReady';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    matchConfidence: {
-      displayName: 'MatchConfidence';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
-    matchedAt: {
-      displayName: 'MatchedAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
-    matchSource: {
-      displayName: 'MatchSource';
+    sourceLanguage: {
+      displayName: 'SourceLanguage';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,9 +98,15 @@ export namespace runDependencyMatch {
   };
 
   /**
-   * Execute the sbom_match WASM module to match a dependency component against vulnerability and license databases.
+   * Register a newly compiled WASM binary into the ontology with build metadata and initial validation status.
    */
   export interface Params {
+    readonly artifactName: ActionParam.PrimitiveType<'string'>;
+
+    readonly buildTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +117,13 @@ export namespace runDependencyMatch {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isExactMatch?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isPublicationReady?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly matchConfidence: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly matchedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly matchSource: ActionParam.PrimitiveType<'string'>;
+    readonly sourceLanguage: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,67 +133,70 @@ export namespace runDependencyMatch {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Execute the sbom_match WASM module to match a dependency component against vulnerability and license databases.
+     * Register a newly compiled WASM binary into the ontology with build metadata and initial validation status.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: runDependencyMatch.Params,
+      args: registerWasmArtifact.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<runDependencyMatch.Params>,
+      args: ReadonlyArray<registerWasmArtifact.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Execute the sbom_match WASM module to match a dependency component against vulnerability and license databases.
+ * Register a newly compiled WASM binary into the ontology with build metadata and initial validation status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} artifactName
+ * @param {ActionParam.PrimitiveType<"timestamp">} buildTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isExactMatch]
- * @param {ActionParam.PrimitiveType<"double">} matchConfidence
- * @param {ActionParam.PrimitiveType<"timestamp">} matchedAt
- * @param {ActionParam.PrimitiveType<"string">} matchSource
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPublicationReady]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceLanguage
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface runDependencyMatch extends ActionDefinition<runDependencyMatch.Signatures> {
+export interface registerWasmArtifact extends ActionDefinition<registerWasmArtifact.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'runDependencyMatch';
-    description: 'Execute the sbom_match WASM module to match a dependency component against vulnerability and license databases.';
-    displayName: 'Run Dependency Match';
+    apiName: 'registerWasmArtifact';
+    description: 'Register a newly compiled WASM binary into the ontology with build metadata and initial validation status.';
+    displayName: 'Register WASM Artifact';
     modifiedEntities: {
-      MatchResult: {
+      WasmArtifact: {
         created: true;
         modified: false;
       };
     };
-    parameters: runDependencyMatch.ParamsDefinition;
-    rid: 'ri.action.run-dependency-match';
+    parameters: registerWasmArtifact.ParamsDefinition;
+    rid: 'ri.action.register-wasm-artifact';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'run-dependency-match';
+    unsanitizedApiName: 'register-wasm-artifact';
 
-    signatures: runDependencyMatch.Signatures;
+    signatures: registerWasmArtifact.Signatures;
   };
-  apiName: 'runDependencyMatch';
+  apiName: 'registerWasmArtifact';
   type: 'action';
-  unsanitizedApiName: 'run-dependency-match';
+  unsanitizedApiName: 'register-wasm-artifact';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const runDependencyMatch: runDependencyMatch = {
-  apiName: 'runDependencyMatch',
+export const registerWasmArtifact: registerWasmArtifact = {
+  apiName: 'registerWasmArtifact',
   type: 'action',
-  unsanitizedApiName: 'run-dependency-match',
+  unsanitizedApiName: 'register-wasm-artifact',
   osdkMetadata: $osdkMetadata,
 };

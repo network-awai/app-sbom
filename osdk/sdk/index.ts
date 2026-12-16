@@ -1,9 +1,9 @@
 export {
-  evaluateSlaCompliance,
-  generateSbom,
-  publishWasmArtifact,
-  recordProvenance,
-  runDependencyMatch,
+  deployAppView,
+  enforceSlaPolicy,
+  publishArtifact,
+  registerWasmArtifact,
+  verifyProvenance,
 } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
@@ -11,12 +11,14 @@ export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  DependencyComponent,
-  MatchResult,
+  AppViewBundle,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   ProvenanceRecord,
-  SbomDocument,
+  PublicationRecord,
+  SbomMatchRule,
   SlaPolicy,
-  WasmBuildArtifact,
+  WasmArtifact,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
